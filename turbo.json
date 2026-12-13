@@ -3,6 +3,7 @@
   "ui": "stream",
   "tasks": {
     "sync-core": {
+      "cache": false,
       "outputs": [
         "registry/free/lib/importer/**",
         "registry/free/lib/export/**",
@@ -35,6 +36,7 @@
       "outputs": []
     },
     "dev": {
+      "dependsOn": ["sync-core"],
       "cache": false,
       "persistent": true
     }

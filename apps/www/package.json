@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "sync-core": "node scripts/sync-core.mjs",
-    "dev": "node scripts/sync-core.mjs && vite dev",
+    "dev": "vite dev",
     "build": "vite build && node scripts/prerender-og.mjs",
     "registry:build": "shadcn build --output public/r",
     "check-types": "tsc --noEmit",
