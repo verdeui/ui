@@ -12,7 +12,7 @@ const questions = [
   },
   {
     q: 'What does All Access include that Pro does not?',
-    a: 'Pro covers the CSV importer. All Access covers every Verde UI product: the importer now, and Data Export, Resource Scheduler, Bulk Edit and Data Cleanup as each one ships.',
+    a: 'Pro is one product of your choice. All Access covers all five: the CSV Importer, Data Export, Resource Scheduler, Bulk Edit and Data Cleanup.',
   },
   {
     q: 'Do I need Pro to use the free components?',
@@ -40,7 +40,7 @@ function PricingPage() {
               </h1>
               <p className="text-muted-foreground mt-5 text-lg leading-relaxed text-pretty">
                 Start with the free components. Buy Pro when you need the blocks that take longest
-                to build, or All Access for every product, including the ones on the way.
+                to build, or All Access for all five products.
               </p>
             </div>
             <PlanTable allAccess />

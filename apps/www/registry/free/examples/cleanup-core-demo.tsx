@@ -27,10 +27,17 @@ const samples: Record<Exclude<CleanupKind, 'text'>, string[]> = {
   date: ['25/12/2026', 'December 12, 2026', '03/04/2026', '31/02/2026'],
 }
 
+const headers: Record<keyof typeof samples, string> = {
+  email: 'Emails',
+  phone: 'Phone',
+  name: 'Name',
+  date: 'Date',
+}
+
 export default function CleanupCoreDemo() {
   const [column, setColumn] = React.useState<keyof typeof samples>('email')
   const values = samples[column]
-  const kind = detectKind('', values)
+  const kind = detectKind(headers[column], values)
   const { results, changed, invalid } = normalizeValues(values, kind, {
     phone: { defaultCountry: 'GB' },
   })

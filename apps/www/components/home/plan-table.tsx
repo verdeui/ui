@@ -1,11 +1,10 @@
 import { CheckIcon, MinusIcon } from 'lucide-react'
 import Link from 'fumadocs-core/link'
 
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-type Cell = 'yes' | 'no' | 'soon'
+type Cell = 'yes' | 'no'
 
 // Prices are the planned launch prices (see CLAUDE.md); update when Gumroad is live.
 type Row = { feature: string; detail?: string; free: Cell; pro: Cell; all?: Cell }
@@ -49,23 +48,16 @@ const rows: Row[] = [
 const allAccessRows: Row[] = [
   {
     feature: 'Pro blocks for every other product',
-    detail: 'Data Export, Resource Scheduler, Bulk Edit and Data Cleanup, as each one ships',
+    detail: 'Data Export, Resource Scheduler, Bulk Edit and Data Cleanup',
     free: 'no',
     pro: 'no',
-    all: 'soon',
+    all: 'yes',
   },
 ]
 
 function Mark({ value }: { value: Cell }) {
   if (value === 'yes') {
     return <CheckIcon className="text-primary mx-auto size-4" aria-label="Included" />
-  }
-  if (value === 'soon') {
-    return (
-      <Badge variant="outline" className="mx-auto font-normal">
-        Soon
-      </Badge>
-    )
   }
   return <MinusIcon className="text-muted-foreground/60 mx-auto size-4" aria-label="Not included" />
 }

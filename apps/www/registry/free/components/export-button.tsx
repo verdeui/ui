@@ -64,7 +64,7 @@ export const defaultExportButtonLabels: ExportButtonLabels = {
   failed: (m) => `Export failed: ${m}`,
   rows: 'Rows',
   format: 'Format',
-  formats: { csv: 'CSV', excel: 'Excel (semicolons)', tsv: 'Tab-separated' },
+  formats: { csv: 'CSV', excel: 'Excel CSV', tsv: 'Tab-separated' },
 }
 
 export interface ExportButtonProps<T> {

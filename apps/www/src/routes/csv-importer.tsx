@@ -57,8 +57,7 @@ function CsvImporterPage() {
               Try it with a messy file
             </h2>
             <p className="text-muted-foreground mt-3 text-pretty">
-              Drop in your own CSV, paste cells from a spreadsheet, or start from a sample. This is
-              the free version of the components, running in this tab.
+              Drop in your own CSV, paste cells from a spreadsheet, or start from a sample.
             </p>
           </div>
           <div className="max-w-5xl">
@@ -125,8 +124,7 @@ function CsvImporterPage() {
             </div>
             <PlanTable />
             <p className="text-muted-foreground mt-4 text-sm">
-              Building more than an importer? All Access covers every Verde UI product, including
-              the ones on the way.{' '}
+              Building more than an importer? All Access covers all five Verde UI products.{' '}
               <Link href="/pricing" className="text-foreground underline underline-offset-4">
                 Compare plans
               </Link>

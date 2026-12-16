@@ -22,24 +22,28 @@ export const products: Product[] = [
   {
     name: 'Data Export',
     description: 'Let users download the rows they see, in the format they need.',
+    url: '/data-export',
     free: 'CSV export, export button',
     pro: 'Excel and PDF, export dialog, presets',
   },
   {
     name: 'Resource Scheduler',
     description: 'Book people, rooms and equipment on a timeline.',
+    url: '/scheduler',
     free: 'Read-only timeline',
     pro: 'Drag-and-drop board, availability, booking flow',
   },
   {
     name: 'Bulk Edit',
     description: 'Change hundreds of records at once, with a preview and undo.',
+    url: '/bulk-edit',
     free: 'Selection state and bar',
     pro: 'Edit panel, change preview, audit log',
   },
   {
     name: 'Data Cleanup',
     description: 'Tidy phone numbers, emails, names and dates before they reach your database.',
+    url: '/data-cleanup',
     free: 'Normalisers for phone, email, name, date',
     pro: 'Duplicate finder, normalise panel',
   },

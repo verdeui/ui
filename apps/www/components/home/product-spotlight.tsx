@@ -50,9 +50,9 @@ function MappingPreview() {
   )
 }
 
-/** The live product, shown big, with the ones still to come named underneath. */
+/** The main product, shown big, with the other products linked underneath. */
 export function ProductSpotlight() {
-  const upcoming = products.filter((p) => !p.url).map((p) => p.name)
+  const others = products.filter((p) => p.name !== 'CSV Importer')
   return (
     <div className="max-w-5xl">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
@@ -93,7 +93,23 @@ export function ProductSpotlight() {
         <MappingPreview />
       </div>
       <p className="text-muted-foreground mt-12 border-t pt-6 text-sm">
-        <span className="text-foreground font-medium">Next up:</span> {upcoming.join(', ')}.
+        <span className="text-foreground font-medium">More products:</span>{' '}
+        {others.map((product, i) => (
+          <span key={product.name}>
+            {i > 0 && ', '}
+            {product.url ? (
+              <Link
+                href={product.url}
+                className="hover:text-foreground underline-offset-4 hover:underline"
+              >
+                {product.name}
+              </Link>
+            ) : (
+              product.name
+            )}
+          </span>
+        ))}
+        .
       </p>
     </div>
   )

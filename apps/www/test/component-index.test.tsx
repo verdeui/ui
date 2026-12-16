@@ -18,11 +18,20 @@ const tree: PageTree.Root = {
     { type: 'separator', name: 'CSV Importer' },
     page('Column mapper', '/docs/components/importer-column-mapper'),
     page('Fix-errors grid (Pro)', '/docs/components/importer-fix-grid'),
-    { type: 'separator', name: 'Components' },
+    page('Import wizard', '/docs/blocks/importer-wizard'),
+    page('CRM contacts import', '/docs/templates/crm-import'),
+    { type: 'separator', name: <span>Components</span> },
+    page('Activity log', '/docs/components/activity-log'),
     page('Copy button', '/docs/components/copy-button'),
     page('JSON viewer', '/docs/components/json-viewer'),
+    { type: 'separator', name: 'Hooks' },
+    page('use bulk edit', '/docs/hooks/use-bulk-edit'),
     { type: 'separator', name: 'Blocks (Pro)' },
-    page('Import wizard', '/docs/blocks/importer-wizard'),
+    {
+      type: 'folder',
+      name: 'More blocks',
+      children: [page('Records table', '/docs/blocks/records-table')],
+    },
   ],
 }
 
@@ -41,24 +50,39 @@ function renderIndex() {
 }
 
 describe('ComponentIndex', () => {
-  it('groups component pages under their sidebar sections', () => {
+  it('groups every sidebar page under its sidebar section', () => {
     renderIndex()
+    expect(
+      screen
+        .getAllByRole('region')
+        .map((section) => within(section).getByRole('heading').textContent),
+    ).toEqual(['Components', 'CSV Importer', 'Blocks (Pro)'])
+
     const general = screen.getByRole('region', { name: 'Components' })
     expect(
       within(general)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Copy button', 'JSON viewer'])
+    ).toEqual(['Activity log', 'Copy button', 'JSON viewer'])
     expect(within(general).getByRole('link', { name: 'JSON viewer' }).getAttribute('href')).toBe(
       '/docs/components/json-viewer',
     )
-    expect(screen.getByRole('region', { name: 'CSV Importer' })).toBeTruthy()
+    expect(
+      within(screen.getByRole('region', { name: 'CSV Importer' })).getAllByRole('link'),
+    ).toHaveLength(3)
+    expect(screen.queryByRole('link', { name: 'CRM contacts import' })).toBeNull()
+    expect(
+      within(screen.getByRole('region', { name: 'Blocks (Pro)' })).getByRole('link', {
+        name: 'Records table',
+      }),
+    ).toBeTruthy()
   })
 
-  it('leaves out the overview page itself and sections without components', () => {
+  it('leaves out the overview, template, hook, and unsectioned pages', () => {
     renderIndex()
-    expect(screen.queryByRole('region', { name: 'Blocks (Pro)' })).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Hooks' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'use bulk edit' })).toBeNull()
     expect(screen.queryByRole('link', { name: 'Components' })).toBeNull()
-    expect(screen.queryByRole('link', { name: 'Import wizard' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Introduction' })).toBeNull()
   })
 })

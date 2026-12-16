@@ -11,11 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
+import { Route as BulkEditRouteImport } from './routes/bulk-edit'
 import { Route as CsvImporterRouteImport } from './routes/csv-importer'
+import { Route as DataCleanupRouteImport } from './routes/data-cleanup'
+import { Route as DataExportRouteImport } from './routes/data-export'
 import { Route as DocsRouteRouteImport } from './routes/docs/route'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as SchedulerRouteImport } from './routes/scheduler'
 import { Route as Char123Char125DotmdRouteImport } from './routes/{$}[.]md'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
@@ -32,9 +36,24 @@ const R404Route = R404RouteImport.update({
   path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BulkEditRoute = BulkEditRouteImport.update({
+  id: '/bulk-edit',
+  path: '/bulk-edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CsvImporterRoute = CsvImporterRouteImport.update({
   id: '/csv-importer',
   path: '/csv-importer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataCleanupRoute = DataCleanupRouteImport.update({
+  id: '/data-cleanup',
+  path: '/data-cleanup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataExportRoute = DataExportRouteImport.update({
+  id: '/data-export',
+  path: '/data-export',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsRouteRoute = DocsRouteRouteImport.update({
@@ -55,6 +74,11 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchedulerRoute = SchedulerRouteImport.update({
+  id: '/scheduler',
+  path: '/scheduler',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123Char125DotmdRoute = Char123Char125DotmdRouteImport.update({
@@ -87,10 +111,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/docs': typeof DocsRouteRouteWithChildren
   '/404': typeof R404Route
+  '/bulk-edit': typeof BulkEditRoute
   '/csv-importer': typeof CsvImporterRoute
+  '/data-cleanup': typeof DataCleanupRoute
+  '/data-export': typeof DataExportRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
+  '/scheduler': typeof SchedulerRoute
   '/{$}.md': typeof Char123Char125DotmdRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
@@ -101,10 +129,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/docs': typeof DocsRouteRouteWithChildren
   '/404': typeof R404Route
+  '/bulk-edit': typeof BulkEditRoute
   '/csv-importer': typeof CsvImporterRoute
+  '/data-cleanup': typeof DataCleanupRoute
+  '/data-export': typeof DataExportRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
+  '/scheduler': typeof SchedulerRoute
   '/{$}.md': typeof Char123Char125DotmdRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
@@ -116,10 +148,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/docs': typeof DocsRouteRouteWithChildren
   '/404': typeof R404Route
+  '/bulk-edit': typeof BulkEditRoute
   '/csv-importer': typeof CsvImporterRoute
+  '/data-cleanup': typeof DataCleanupRoute
+  '/data-export': typeof DataExportRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
+  '/scheduler': typeof SchedulerRoute
   '/{$}.md': typeof Char123Char125DotmdRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
@@ -132,10 +168,14 @@ export interface FileRouteTypes {
     | '/'
     | '/docs'
     | '/404'
+    | '/bulk-edit'
     | '/csv-importer'
+    | '/data-cleanup'
+    | '/data-export'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/pricing'
+    | '/scheduler'
     | '/{$}.md'
     | '/api/search'
     | '/docs/$'
@@ -146,10 +186,14 @@ export interface FileRouteTypes {
     | '/'
     | '/docs'
     | '/404'
+    | '/bulk-edit'
     | '/csv-importer'
+    | '/data-cleanup'
+    | '/data-export'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/pricing'
+    | '/scheduler'
     | '/{$}.md'
     | '/api/search'
     | '/docs/$'
@@ -160,10 +204,14 @@ export interface FileRouteTypes {
     | '/'
     | '/docs'
     | '/404'
+    | '/bulk-edit'
     | '/csv-importer'
+    | '/data-cleanup'
+    | '/data-export'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/pricing'
+    | '/scheduler'
     | '/{$}.md'
     | '/api/search'
     | '/docs/$'
@@ -175,10 +223,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DocsRouteRoute: typeof DocsRouteRouteWithChildren
   R404Route: typeof R404Route
+  BulkEditRoute: typeof BulkEditRoute
   CsvImporterRoute: typeof CsvImporterRoute
+  DataCleanupRoute: typeof DataCleanupRoute
+  DataExportRoute: typeof DataExportRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PricingRoute: typeof PricingRoute
+  SchedulerRoute: typeof SchedulerRoute
   Char123Char125DotmdRoute: typeof Char123Char125DotmdRoute
   ApiSearchRoute: typeof ApiSearchRoute
   OgDocsSplatRoute: typeof OgDocsSplatRoute
@@ -200,11 +252,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bulk-edit': {
+      id: '/bulk-edit'
+      path: '/bulk-edit'
+      fullPath: '/bulk-edit'
+      preLoaderRoute: typeof BulkEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/csv-importer': {
       id: '/csv-importer'
       path: '/csv-importer'
       fullPath: '/csv-importer'
       preLoaderRoute: typeof CsvImporterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-cleanup': {
+      id: '/data-cleanup'
+      path: '/data-cleanup'
+      fullPath: '/data-cleanup'
+      preLoaderRoute: typeof DataCleanupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-export': {
+      id: '/data-export'
+      path: '/data-export'
+      fullPath: '/data-export'
+      preLoaderRoute: typeof DataExportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs': {
@@ -233,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/pricing'
       fullPath: '/pricing'
       preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scheduler': {
+      id: '/scheduler'
+      path: '/scheduler'
+      fullPath: '/scheduler'
+      preLoaderRoute: typeof SchedulerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{$}.md': {
@@ -291,10 +371,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DocsRouteRoute: DocsRouteRouteWithChildren,
   R404Route: R404Route,
+  BulkEditRoute: BulkEditRoute,
   CsvImporterRoute: CsvImporterRoute,
+  DataCleanupRoute: DataCleanupRoute,
+  DataExportRoute: DataExportRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PricingRoute: PricingRoute,
+  SchedulerRoute: SchedulerRoute,
   Char123Char125DotmdRoute: Char123Char125DotmdRoute,
   ApiSearchRoute: ApiSearchRoute,
   OgDocsSplatRoute: OgDocsSplatRoute,

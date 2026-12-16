@@ -1,6 +1,6 @@
 ---
 title: CSV export
-description: A small engine that turns rows into a correct, safe CSV file, as text or a stream, with column choice, formatting, Excel-friendly options and protection against formula injection.
+description: A small engine that turns rows into a correct, safe CSV file, as text or a stream, with column choice, formatting, Excel CSV options and protection against formula injection.
 ---
 
 <ComponentPreview name="export-core-demo" />
@@ -36,7 +36,7 @@ Without columns, every key of the rows is written, in the order first seen. Othe
 
 | Option      | Default             | What it does                                                                |
 | ----------- | ------------------- | --------------------------------------------------------------------------- |
-| `delimiter` | `','`               | `';'` for European Excel, `'\t'` for tab-separated                          |
+| `delimiter` | `','`               | `';'` for Excel CSV, `'\t'` for tab-separated                               |
 | `bom`       | `false`             | Starts the file with a byte-order mark so Excel shows accents correctly     |
 | `newline`   | `'\r\n'`            | `'\n'` if you prefer                                                        |
 | `quote`     | `'auto'`            | `auto` quotes only cells with a delimiter, quote, line break or edge spaces |

@@ -20,7 +20,7 @@ describe('siteLinks', () => {
 })
 
 describe('ProductsList', () => {
-  it('lists every product, linking only the live ones', () => {
+  it('lists every product, each linking to its page', () => {
     render(
       <FrameworkProvider
         usePathname={() => '/'}
@@ -32,13 +32,13 @@ describe('ProductsList', () => {
     )
     expect(screen.getAllByRole('listitem')).toHaveLength(products.length)
     const links = screen.getAllByRole('link')
-    expect(links.map((a) => a.getAttribute('href'))).toEqual(['/csv-importer'])
-    expect(screen.getAllByText('Coming soon')).toHaveLength(products.length - 1)
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(products.map((p) => p.url))
+    expect(screen.queryByText('Coming soon')).toBeNull()
   })
 })
 
 describe('ProductsDropdown', () => {
-  it('opens from the keyboard and offers only live products as links', () => {
+  it('opens from the keyboard and offers every product as a link', () => {
     render(
       <FrameworkProvider
         usePathname={() => '/'}
@@ -53,9 +53,7 @@ describe('ProductsDropdown', () => {
     fireEvent.keyDown(screen.getByRole('button', { name: 'Products' }), { key: 'Enter' })
     const items = screen.getAllByRole('menuitem')
     expect(items).toHaveLength(products.length)
-    expect(items[0].getAttribute('href')).toBe('/csv-importer')
-    expect(items.filter((item) => item.getAttribute('aria-disabled') === 'true')).toHaveLength(
-      products.length - 1,
-    )
+    expect(items.map((item) => item.getAttribute('href'))).toEqual(products.map((p) => p.url))
+    expect(items.filter((item) => item.getAttribute('aria-disabled') === 'true')).toHaveLength(0)
   })
 })
